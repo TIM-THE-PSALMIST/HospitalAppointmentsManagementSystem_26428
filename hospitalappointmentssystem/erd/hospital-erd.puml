@@ -1,0 +1,167 @@
+@startuml
+' Hospital Appointments Management System - ERD (PlantUML)
+' Render with PlantUML or online viewer
+
+hide circle
+skinparam linetype ortho
+
+entity patients {
+  *id : bigint <<PK>>
+  first_name : varchar
+  last_name : varchar
+  email : varchar
+  phone_number : varchar
+  date_of_birth : date
+  gender : varchar
+  address : varchar
+  patient_id : varchar
+  blood_group : varchar
+  medical_history : text
+}
+
+entity doctors {
+  *id : bigint <<PK>>
+  first_name : varchar
+  last_name : varchar
+  email : varchar
+  phone_number : varchar
+  specialization : varchar
+  qualification : varchar
+  experience : int
+  department_id : bigint <<FK>>
+  availability : varchar
+}
+
+entity departments {
+  *id : bigint <<PK>>
+  name : varchar
+  description : varchar
+}
+
+entity appointments {
+  *id : bigint <<PK>>
+  appointment_date_time : timestamp
+  created_at : timestamp
+  diagnosis : varchar
+  notes : varchar
+  payment_method : varchar
+  payment_status : varchar
+  prescription : varchar
+  reason : varchar
+  status : varchar
+  updated_at : timestamp
+  doctor_id : bigint <<FK>>
+  patient_id : bigint <<FK>>
+}
+
+entity medical_records {
+  *id : bigint <<PK>>
+  patient_id : bigint <<FK>>
+  allergies : text
+  conditions : text
+  medications : text
+  history_notes : text
+}
+
+entity messages {
+  *id : bigint <<PK>>
+  patient_id : bigint <<FK>>
+  doctor_id : bigint <<FK>>
+  content : text
+  created_at : timestamp
+}
+
+entity feedbacks {
+  *id : bigint <<PK>>
+  appointment_id : bigint <<FK>>
+  rating : int
+  comments : text
+  created_at : timestamp
+}
+
+entity provinces {
+  *id : bigint <<PK>>
+  code : varchar
+  name : varchar
+}
+
+entity districts {
+  *id : bigint <<PK>>
+  code : varchar
+  name : varchar
+  province_id : bigint <<FK>>
+}
+
+entity sectors {
+  *id : bigint <<PK>>
+  code : varchar
+  name : varchar
+  district_id : bigint <<FK>>
+}
+
+entity cells {
+  *id : bigint <<PK>>
+  code : varchar
+  name : varchar
+  sector_id : bigint <<FK>>
+}
+
+entity villages {
+  *id : bigint <<PK>>
+  code : varchar
+  name : varchar
+  cell_id : bigint <<FK>>
+}
+
+entity persons {
+  *id : bigint <<PK>>
+  first_name : varchar
+  last_name : varchar
+  email : varchar
+  phone_number : varchar
+  village_id : bigint <<FK>>
+}
+
+entity user_accounts {
+  *id : bigint <<PK>>
+  username : varchar
+  password_hash : varchar
+  role : varchar
+  doctor_id : bigint <<FK>>
+  patient_id : bigint <<FK>>
+}
+
+' join table for many-to-many between doctors and patients
+entity doctor_patient {
+  doctor_id : bigint <<FK>>
+  patient_id : bigint <<FK>>
+}
+
+' Relationships
+patients ||--o{ appointments : "has"
+doctors  ||--o{ appointments : "has"
+
+patients ||--|| medical_records : "has 1:1"
+
+doctors }o--|| departments : "belongs to"
+
+doctors }o--o{ patients : "many-to-many (doctor_patient)"
+
+departments ||--o{ doctors : "has"
+
+provinces ||--o{ districts : "has"
+districts ||--o{ sectors : "has"
+sectors ||--o{ cells : "has"
+cells ||--o{ villages : "has"
+villages ||--o{ persons : "has"
+
+appointments ||--o{ feedbacks : "may have"
+appointments ||--o{ messages : "may have"
+
+user_accounts }o--|| doctors : "optional"
+user_accounts }o--|| patients : "optional"
+
+doctor_patient }o--|| doctors : "fk"
+doctor_patient }o--|| patients : "fk"
+
+@enduml

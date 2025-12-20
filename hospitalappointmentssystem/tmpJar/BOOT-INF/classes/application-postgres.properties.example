@@ -1,0 +1,6 @@
+# Example Postgres profile (copy to application-postgres.properties and set secrets locally)
+spring.datasource.url=jdbc:postgresql://localhost:5432/Hospital_Appointments_db
+spring.datasource.username=postgres
+spring.datasource.password=change_me_locally
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true

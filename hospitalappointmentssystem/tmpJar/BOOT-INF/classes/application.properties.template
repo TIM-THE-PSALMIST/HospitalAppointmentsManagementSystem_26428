@@ -1,0 +1,21 @@
+# application.properties.template
+# Copy this to application.properties (or use environment variables) and fill in values.
+# Do NOT commit secrets to the repo; keep this file as a template without real passwords.
+
+spring.application.name=hospitalappointmentssystem
+server.port=8080
+
+# JDBC: replace with your DB connection or set via environment variables
+spring.datasource.url=jdbc:postgresql://localhost:5432/Hospital_Appointments_db
+spring.datasource.username=postgres
+spring.datasource.password=${DB_PASSWORD:}
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+# Remove explicit dialect; Hibernate can auto-detect for Postgres
+# spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# Security: if you disable autoconfiguration in development, keep this note
+# spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration,org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
